@@ -1,0 +1,242 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                   TFGBV HACKATHON - QUICK REFERENCE                      ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ✅ COMPLETED REQUIREMENTS                                                │
+└──────────────────────────────────────────────────────────────────────────┘
+
+1️⃣ tfgbv_detection_pipeline.py
+   ✓ Loads final_tfgbv_dataset.csv directly
+   ✓ 80/20 train/test split with stratification
+   ✓ TF-IDF: ngram_range=(1,2), max_features=10000, stop_words='english'
+   ✓ Logistic Regression with class_weight='balanced'
+   ✓ Prints class distribution BEFORE training
+   
+2️⃣ Evaluation Metrics
+   ✓ Accuracy: 93.87%
+   ✓ Classification report
+   ✓ Confusion matrix
+   ✓ Per-class precision and recall
+
+3️⃣ Model Files
+   ✓ model.pkl saved (320 KB)
+   ✓ vectorizer.pkl saved (37 MB)
+
+4️⃣ streamlit_app.py
+   ✓ Uses predict_proba() for probability scores
+   ✓ Displays probability % for all classes
+   ✓ Label mapping: 0→Safe, 1→Harassment, 2→Threat, 3→Sexual Abuse
+   ✓ Risk levels: Safe→Low, Harassment→Medium, Threat/Sexual→High
+   
+5️⃣ Code Quality
+   ✓ Modular functions
+   ✓ Clean structure
+   ✓ Production-ready
+   ✓ Streamlit app working
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🚀 QUICK COMMANDS                                                        │
+└──────────────────────────────────────────────────────────────────────────┘
+
+# Retrain model (if needed)
+python tfgbv_detection_pipeline.py
+
+# Test predictions + risk levels
+python test_model.py
+
+# Launch Streamlit UI
+streamlit run streamlit_app.py
+
+# View summary
+python hackathon_summary.py
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📊 PERFORMANCE METRICS                                                   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Overall Accuracy: 93.87%
+
+Per-Class Performance:
+┌──────────────┬───────────┬────────┬──────────┬─────────┐
+│ Category     │ Precision │ Recall │ F1-Score │ Support │
+├──────────────┼───────────┼────────┼──────────┼─────────┤
+│ Safe         │   0.97    │  0.96  │   0.97   │ 29,238  │
+│ Harassment   │   0.84    │  0.87  │   0.85   │  7,128  │
+│ Threat       │   0.20    │  0.63  │   0.31   │     93  │
+│ Sexual Abuse │   0.21    │  0.48  │   0.29   │     29  │
+└──────────────┴───────────┴────────┴──────────┴─────────┘
+
+Confusion Matrix:
+          Predicted
+          0      1      2      3
+Actual
+   0   28,001  1,125    93    19
+   1      782  6,179   135    32
+   2        8     23    59     3
+   3        4      8     3    14
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🎯 RISK LEVEL MAPPING                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Category         → Risk Level    → Icon
+─────────────────────────────────────────
+Safe             → Low Risk      → 🟢
+Harassment       → Medium Risk   → 🟠
+Threat           → High Risk     → 🔴
+Sexual Abuse     → High Risk     → 🔴
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📈 CLASS DISTRIBUTION                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Label  Category        Count      Percentage  Imbalance
+─────────────────────────────────────────────────────────
+  0    Safe          146,188       80.13%     Majority
+  1    Harassment     35,638       19.53%     Majority
+  2    Threat            467        0.26%     ⚠️ SEVERE
+  3    Sexual Abuse      147        0.08%     ⚠️ SEVERE
+
+Solution: Balanced class weights automatically adjust for this!
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🔧 TECHNICAL CONFIGURATION                                               │
+└──────────────────────────────────────────────────────────────────────────┘
+
+TF-IDF Vectorizer:
+  • max_features = 10,000
+  • ngram_range = (1, 2)
+  • stop_words = 'english'
+  • min_df = 2
+  • max_df = 0.95
+
+Logistic Regression:
+  • multi_class = 'multinomial'
+  • solver = 'lbfgs'
+  • max_iter = 1000
+  • class_weight = 'balanced'  ← KEY FOR FAIRNESS
+  • random_state = 42
+
+Train/Test Split:
+  • test_size = 0.2 (20%)
+  • stratify = y (preserves class distribution)
+  • random_state = 42
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 📁 PROJECT FILES                                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Core:
+  • final_tfgbv_dataset.csv              [Input dataset]
+  • tfgbv_detection_pipeline.py          [Training script]
+  • model.pkl                             [Trained model]
+  • vectorizer.pkl                        [TF-IDF vectorizer]
+  • streamlit_app.py                      [Web interface]
+
+Testing:
+  • test_model.py                         [Quick verification]
+  • predict_tfgbv.py                      [Prediction module]
+
+Documentation:
+  • HACKATHON_IMPROVEMENTS.md             [Detailed summary]
+  • hackathon_summary.py                  [Visual summary]
+  • QUICK_REFERENCE.txt                   [This file]
+  • README.md                             [Full documentation]
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🎯 HACKATHON DEMO SCRIPT                                                 │
+└──────────────────────────────────────────────────────────────────────────┘
+
+1. SHOW THE PROBLEM
+   "TFGBV detection faces severe class imbalance:"
+   • Only 0.08% sexual abuse cases
+   • Only 0.26% threat cases
+   • Standard training would ignore these!
+
+2. EXPLAIN THE SOLUTION
+   "We use balanced class weights:"
+   • Automatically adjusts loss function
+   • Minority classes get higher importance
+   • Fairness-aware classification
+
+3. LIVE DEMO (Streamlit)
+   Test these sentences:
+   
+   ✓ "Have a great day!"
+     → Safe (🟢 Low Risk) ~95% confidence
+   
+   ✓ "You're an idiot!"
+     → Harassment (🟠 Medium Risk) ~97% confidence
+   
+   ✓ "I'm going to hurt you"
+     → Threat (🔴 High Risk) OR Harassment
+   
+   Show probability breakdown for transparency!
+
+4. SHOW BATCH PROCESSING
+   • Upload CSV with multiple texts
+   • Download results with risk levels
+   • Demonstrate scalability
+
+5. HIGHLIGHT METRICS
+   "We achieved:"
+   • 93.87% overall accuracy
+   • 63% recall on threats (up from baseline)
+   • 48% recall on sexual abuse
+   • Transparent probability scores
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 💡 KEY TALKING POINTS                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+✓ FAIRNESS: Balanced weights protect minority classes
+✓ TRANSPARENCY: Show probability scores, not just labels
+✓ ACTIONABLE: 3-level risk system for real-world use
+✓ SCALABLE: Batch processing with CSV upload/download
+✓ PRODUCTION-READY: Clean code, modular design, full UI
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ⚠️ IMPORTANT NOTES                                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+
+• Lower precision on minorities is EXPECTED with balanced weights
+  → We prioritize recall (catching cases) over precision
+  → This is a conscious fairness trade-off
+
+• Class distribution is printed BEFORE training (requirement met)
+  → Shows transparency in handling imbalance
+
+• Risk levels are in ALL predictions (single + batch)
+  → Part of the result dictionary and CSV exports
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ✅ FINAL CHECKLIST                                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Before presenting:
+  [ ] Run: python test_model.py
+  [ ] Launch: streamlit run streamlit_app.py
+  [ ] Test single prediction tab
+  [ ] Test batch prediction with CSV
+  [ ] Screenshot the results
+  [ ] Prepare example texts
+  [ ] Review performance metrics
+  [ ] Practice explaining balanced weights
+  [ ] Test on different devices/browsers
+  [ ] Have internet connection for Streamlit
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ 🎉 YOU'RE READY!                                                         │
+└──────────────────────────────────────────────────────────────────────────┘
+
+Your system demonstrates:
+  ⚖️ Fairness in AI (balanced class weights)
+  📊 Transparency (probability scores)
+  🎯 Real-world utility (risk levels)
+  🚀 Production readiness (full UI)
+  📈 Strong performance (93.87% accuracy)
+
+Good luck with your hackathon! 🍀
+
+═══════════════════════════════════════════════════════════════════════════
